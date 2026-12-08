@@ -68,8 +68,8 @@ public class Robot extends TimedRobot {
 
 
     /* DONT TOUCH!!!! */
-    m_leftMotor.setVoltage(left);
-    m_rightMotor.setVoltage(right);
+    m_leftMotor.setVoltage(-left);
+    m_rightMotor.setVoltage(-right);
   }
 
   @Override
