@@ -8,14 +8,12 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 
-/**
- * This is a demo program showing the use of the DifferentialDrive class, specifically it contains
- * the code necessary to operate a robot with tank drive.
- */
+/** A tank-drive exercise with live pose telemetry. */
 public class Robot extends TimedRobot {
   private final XboxController driver = new XboxController(0);
   private final PWMSparkMax m_leftMotor = new PWMSparkMax(0);
   private final PWMSparkMax m_rightMotor = new PWMSparkMax(1);
+  private final DrivePose drivePose = new DrivePose();
 
   /** Called once at the beginning of the robot program. */
   public Robot() {
@@ -72,5 +70,20 @@ public class Robot extends TimedRobot {
     /* DONT TOUCH!!!! */
     m_leftMotor.setVoltage(left);
     m_rightMotor.setVoltage(right);
+  }
+
+  @Override
+  public void robotPeriodic() {
+    // Track wheel movement even while the robot is disabled.
+    drivePose.update();
+  }
+
+  @Override
+  public void simulationPeriodic() {
+    // getVoltage() accounts for motor inversion, so positive voltage moves either wheel forward.
+    drivePose.updateSimulation(
+        isTeleopEnabled() ? m_leftMotor.getVoltage() : 0.0,
+        isTeleopEnabled() ? m_rightMotor.getVoltage() : 0.0,
+        getPeriod());
   }
 }
