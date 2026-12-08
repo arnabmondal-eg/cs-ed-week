@@ -42,8 +42,8 @@ public class Robot extends TimedRobot {
       * Which one gives us the up and down motion of each stick?
     */
 
-     left = 0;    // replace 0 with the sticks up and down
-     right = 0;
+     left = driver.getLeftY();    // replace 0 with the sticks up and down
+     right = driver.getRightY();
 
     /*
       * Step #2
@@ -52,18 +52,20 @@ public class Robot extends TimedRobot {
       * A value of -1.0 should result in the maximum voltage, but negative (so we go backwards!)
     */
 
-    left = 0;    // hint: you need the MAX_VOLTAGE constant!
-    right = 0;
+    left *= MAX_VOLTAGE;    // hint: you need the MAX_VOLTAGE constant!
+    right *= MAX_VOLTAGE;
 
     /*
       * Step #3
       * Add a slow mode!
       * Check the the button (a) is being pressed, if so, half the maximum voltage
       * you can use driver.getAButton(), this returns a boolean (either true or false)
+      * You will also need to find which one is smaller; Half the max voltage, or the left trigger?
+      * You can use Math.min(a, b) for that
     */
-    if(true) {    // replace the "true" in the parenthesis with the button state
-      left = 0;
-      right = 0;
+    if(driver.getAButton()) {    // replace the "true" in the parenthesis with the button state
+      left = Math.min(MAX_VOLTAGE/2, left);
+      right = Math.min(MAX_VOLTAGE/2, right);
     }
 
 
